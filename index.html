@@ -112,6 +112,23 @@
         <!-- Builtin injector for injecting google analytics code -->
         
 
+        <!-- Portfolio pause support: switch the game's sound off when the portfolio page pauses the game
+         (it sends "game-pause" / "game-resume") or when the game loses focus, and back on after. -->
+    <script>
+        (() => {
+            const sound = (on) => {
+                const ctx = window.g_WebAudioContext;            // GameMaker's audio
+                if (ctx) on ? ctx.resume() : ctx.suspend();
+            };
+            addEventListener("message", (e) => {
+                if (e.data?.type === "game-pause") sound(false);
+                if (e.data?.type === "game-resume") sound(true);
+            });
+            addEventListener("blur", () => sound(false));
+            addEventListener("focus", () => sound(true));
+        })();
+    </script>
+
     </body>
 
     <!-- Custom PostBody code is injected here -->
